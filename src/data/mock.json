@@ -1,0 +1,131 @@
+{
+  "user": {
+    "id": "u_mock",
+    "name": "María C.",
+    "image": null,
+    "level": 4,
+    "levelName": "Creadora",
+    "performance": 10,
+    "coins": 2480,
+    "streak": 7,
+    "hue": 340
+  },
+  "highlights": [
+    { "id": "h1", "label": "Hoy",     "time": "ahora",  "hue": 25,  "live": true },
+    { "id": "h2", "label": "Reunión", "time": "19:00",  "hue": 210, "live": false },
+    { "id": "h3", "label": "Retos",   "time": "20:30",  "hue": 140, "live": false },
+    { "id": "h4", "label": "Voces",   "time": "21:00",  "hue": 320, "live": false },
+    { "id": "h5", "label": "Libros",  "time": "mañana", "hue": 50,  "live": false }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "author": { "id": "a1", "name": "Lucas R.", "image": null },
+      "type": "IMAGE",
+      "offsetMin": 5,
+      "hue": 25,
+      "title": "Arrancamos el jueves de taller",
+      "body": "Primer encuentro del club de escritura creativa. Vengan con un cuaderno y ganas de compartir.",
+      "mediaUrl": null,
+      "tag": "Taller",
+      "tagColor": "#FFC83A",
+      "_count": { "comments": 12, "likes": 34 }
+    },
+    {
+      "id": "p2",
+      "author": { "id": "a2", "name": "Sofía M.", "image": null },
+      "type": "VIDEO",
+      "offsetMin": 60,
+      "hue": 180,
+      "title": "Demo rápida del nuevo agenda",
+      "body": "Les dejo un video corto explicando cómo organizar reuniones entre miembros.",
+      "mediaUrl": null,
+      "tag": "Tutorial",
+      "tagColor": "#9FD9F7",
+      "_count": { "comments": 8, "likes": 51 }
+    },
+    {
+      "id": "p3",
+      "author": { "id": "a3", "name": "Diego T.", "image": null },
+      "type": "POLL",
+      "offsetMin": 180,
+      "hue": 320,
+      "title": "¿Qué tema para la próxima reunión?",
+      "body": "Voten por favor, cerramos mañana.",
+      "mediaUrl": null,
+      "tag": "Encuesta",
+      "tagColor": "#FFB5C2",
+      "poll": {
+        "options": [
+          { "id": "o1", "label": "Finanzas personales",  "_count": { "votes": 42 } },
+          { "id": "o2", "label": "Creatividad en equipo", "_count": { "votes": 31 } },
+          { "id": "o3", "label": "Hábitos de lectura",    "_count": { "votes": 27 } }
+        ]
+      },
+      "_count": { "comments": 19, "likes": 22 }
+    },
+    {
+      "id": "p4",
+      "author": { "id": "a4", "name": "Ana P.", "image": null },
+      "type": "TEXT",
+      "offsetMin": 240,
+      "hue": 90,
+      "title": "Tip del día",
+      "body": "Agenden bloques de 25 minutos y descansen 5. Después de 4 bloques, pausa larga. Funciona.",
+      "tag": "Idea",
+      "tagColor": "#2FD576",
+      "_count": { "comments": 4, "likes": 28 }
+    }
+  ],
+  "meetings": [
+    {
+      "id": "m1",
+      "title": "Taller abierto: escritura creativa",
+      "startsAtOffsetMin": 60,
+      "location": "Sala 2",
+      "attendees": [
+        { "userId": "a1", "user": { "name": "Lucas R.", "image": null } },
+        { "userId": "a2", "user": { "name": "Sofía M.", "image": null } },
+        { "userId": "a3", "user": { "name": "Diego T.", "image": null } },
+        { "userId": "a4", "user": { "name": "Ana P.", "image": null } }
+      ],
+      "_count": { "attendees": 14 }
+    }
+  ],
+  "agendas": [
+    {
+      "id": "ag1",
+      "title": "Lectura de abril",
+      "owner": { "name": "Diego T." },
+      "progress": 60,
+      "items": [
+        { "id": "i1", "title": "Capítulos 1-3", "done": true },
+        { "id": "i2", "title": "Capítulos 4-6", "done": true },
+        { "id": "i3", "title": "Capítulos 7-9", "done": false },
+        { "id": "i4", "title": "Capítulos 10-12", "done": false }
+      ]
+    },
+    {
+      "id": "ag2",
+      "title": "Sprint de contenido",
+      "owner": { "name": "Sofía M." },
+      "progress": 30,
+      "items": [
+        { "id": "i5", "title": "Reels semanales", "done": true },
+        { "id": "i6", "title": "Carrusel IG", "done": false },
+        { "id": "i7", "title": "Newsletter", "done": false }
+      ]
+    },
+    {
+      "id": "ag3",
+      "title": "Piloto onboarding",
+      "owner": { "name": "Lucas R." },
+      "progress": 85,
+      "items": [
+        { "id": "i8",  "title": "Wireframes", "done": true },
+        { "id": "i9",  "title": "Copy", "done": true },
+        { "id": "i10", "title": "QA mobile", "done": false }
+      ]
+    }
+  ]
+}

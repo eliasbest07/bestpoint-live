@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import * as Lucide from "lucide-react";
-import { TOOLS, type ToolId } from "@/lib/tools";
+import { TOOLS as ALL_TOOLS, type Tool, type ToolId } from "@/lib/tools";
 
-export function FloatingSearch({ open, onClose, onSelect }: { open: boolean; onClose: () => void; onSelect: (id: ToolId) => void }) {
+export function FloatingSearch({ open, onClose, onSelect, tools }: { open: boolean; onClose: () => void; onSelect: (id: ToolId) => void; tools?: Tool[] }) {
+  const TOOLS = tools ?? [...ALL_TOOLS];
   const [q, setQ] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => { if (open) { setQ(""); setTimeout(() => ref.current?.focus(), 80); } }, [open]);

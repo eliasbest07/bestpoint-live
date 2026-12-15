@@ -11,6 +11,15 @@ export const TOOLS = [
   { id: "t_edit", label: "Editar tarea", icon: "Pencil", color: "#2FD576" },
   { id: "t_delete", label: "Eliminar nota", icon: "Trash2", color: "#FF5B3A" },
   { id: "t_progress", label: "Reportar avance", icon: "TrendingUp", color: "#6B5BFF" },
+  { id: "t_narrador", label: "Narrador", icon: "AudioLines", color: "#9FD9F7" },
 ] as const;
 
 export type ToolId = (typeof TOOLS)[number]["id"];
+export type Tool = (typeof TOOLS)[number];
+
+/** Herramientas privadas: solo aparecen si el servidor dice que la persona puede usarlas. */
+export const PRIVATE_TOOLS: ToolId[] = ["t_narrador"];
+
+export function visibleTools(opts: { narrador: boolean }): Tool[] {
+  return TOOLS.filter((t) => !PRIVATE_TOOLS.includes(t.id) || (t.id === "t_narrador" && opts.narrador));
+}

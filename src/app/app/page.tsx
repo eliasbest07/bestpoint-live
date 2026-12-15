@@ -2,6 +2,8 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
+import { canAdminAnything } from "@/lib/club-admin";
+import { narradorEnabledFor } from "@/lib/admins";
 
 export default async function AppPage() {
   const session = await auth();
@@ -18,5 +20,6 @@ export default async function AppPage() {
       },
     }),
   ]);
-  return <AppShell user={user} posts={posts} />;
+  const canAdmin = await canAdminAnything(user);
+  return <AppShell user={user} posts={posts} canAdmin={canAdmin} narrador={narradorEnabledFor(user?.email)} />;
 }

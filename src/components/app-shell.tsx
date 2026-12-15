@@ -7,9 +7,10 @@ import { ClubScreen } from "@/components/club-screen";
 import { MeetingSheet, AgendaSheet, NoteSheet } from "@/components/sheets";
 import { Avatar, Sticker } from "@/components/ui/primitives";
 import * as Lucide from "lucide-react";
-import type { ToolId } from "@/lib/tools";
+import { visibleTools, type ToolId } from "@/lib/tools";
 
-export function AppShell({ user, posts }: { user: any; posts: any[] }) {
+export function AppShell({ user, posts, canAdmin = false, narrador = false }: { user: any; posts: any[]; canAdmin?: boolean; narrador?: boolean }) {
+  const tools = visibleTools({ narrador });
   const [tab, setTab] = useState("feed");
   const [searchOpen, setSearchOpen] = useState(false);
   const [perfOpen, setPerfOpen] = useState(false);
@@ -19,6 +20,7 @@ export function AppShell({ user, posts }: { user: any; posts: any[] }) {
 
   function handleTool(id: ToolId) {
     setSearchOpen(false);
+    if (id === "t_narrador") { window.location.href = "/narrador"; return; }
     if (id === "t_meeting") return setSheet("meeting");
     if (id === "t_agenda") return setSheet("agenda");
     if (id === "t_note") return setSheet("note");
@@ -114,13 +116,33 @@ export function AppShell({ user, posts }: { user: any; posts: any[] }) {
             <div className="bp-card-sm p-3 text-center" style={{ background: "#FFC83A" }}><div className="font-display font-extrabold text-2xl">{user?.coins ?? 0}</div><div className="text-[10px] uppercase tracking-wider">Coins</div></div>
             <div className="bp-card-sm p-3 text-center" style={{ background: "#2FD576" }}><div className="font-display font-extrabold text-2xl">{user?.streak ?? 0}d</div><div className="text-[10px] uppercase tracking-wider">Racha</div></div>
           </div>
+          {canAdmin && (
+            <a href="/admin" className="bp-card flex items-center gap-3 p-3.5 mt-4 shadow-bp-coral active:translate-y-px">
+              <span className="w-10 h-10 rounded-xl border-[1.5px] border-bp-ink bg-bp-violet text-white grid place-items-center"><Lucide.Settings2 size={18} /></span>
+              <span className="flex-1">
+                <span className="block font-display font-extrabold text-sm">Panel del club</span>
+                <span className="block text-[11px] text-bp-inkSoft">Miembros, roles, datos y posts</span>
+              </span>
+              <Lucide.ChevronRight size={18} />
+            </a>
+          )}
+          {narrador && (
+            <a href="/narrador" className="bp-card flex items-center gap-3 p-3.5 mt-3 active:translate-y-px">
+              <span className="w-10 h-10 rounded-xl border-[1.5px] border-bp-ink bg-bp-sky grid place-items-center"><Lucide.AudioLines size={18} /></span>
+              <span className="flex-1">
+                <span className="block font-display font-extrabold text-sm">Narrador</span>
+                <span className="block text-[11px] text-bp-inkSoft">Inglés con tu voz · solo tu teléfono</span>
+              </span>
+              <Lucide.ChevronRight size={18} />
+            </a>
+          )}
         </div>
       )}
 
       {toast && <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[110] px-4 py-2 rounded-full bg-bp-ink text-bp-bg border-2 border-bp-bg shadow-bp-coral font-display font-bold text-sm">{toast}</div>}
 
-      <BottomBar tab={tab} setTab={setTab} onTool={handleTool} onPlus={() => setSearchOpen(true)} />
-      <FloatingSearch open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={handleTool} />
+      <BottomBar tab={tab} setTab={setTab} onTool={handleTool} onPlus={() => setSearchOpen(true)} tools={tools} />
+      <FloatingSearch open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={handleTool} tools={tools} />
 
       <MeetingSheet open={sheet === "meeting"} onClose={() => setSheet(null)} onCreated={() => { setToast("✓ Reunión creada"); setTimeout(() => setToast(""), 1800); setRefreshKey((k) => k + 1); }} />
       <AgendaSheet open={sheet === "agenda"} onClose={() => setSheet(null)} onCreated={() => { setToast("✓ Agenda creada"); setTimeout(() => setToast(""), 1800); setRefreshKey((k) => k + 1); }} />

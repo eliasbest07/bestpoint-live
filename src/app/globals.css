@@ -29,6 +29,7 @@
 
 @layer components {
   .bp-card { @apply bg-bp-card border-2 border-bp-ink rounded-2xl shadow-bp; }
+  .bp-card-sm { @apply bg-bp-card border-[1.5px] border-bp-ink rounded-2xl shadow-bp-sm; }
   .bp-sticker { @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-[1.5px] border-bp-ink shadow-bp-sm font-display font-bold text-xs; }
   .bp-btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border-[1.5px] border-bp-ink bg-bp-card font-display font-bold text-sm shadow-bp-sm hover:-translate-y-[1px] active:translate-y-[1px] transition-transform; }
   .bp-btn-primary { @apply bp-btn bg-bp-ink text-bp-bg; }

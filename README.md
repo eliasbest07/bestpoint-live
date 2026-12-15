@@ -15,6 +15,24 @@ npm run dev
 
 Abrí http://localhost:3000
 
+### Base local y panel del club (sin Neon, sin sudo)
+
+Postgres embebido en `scripts/local-db` (datos en `scripts/local-db/data`, solo escucha en 127.0.0.1). Va aparte del `package.json` principal para que Vercel no lo instale.
+
+```bash
+npm run db:local           # deja Postgres corriendo (Ctrl+C para apagar)
+npm run db:local:push      # crea las tablas (otra terminal)
+npm run db:local:seed      # datos demo
+npm run club:owner -- tu@email.com   # crea el club "bestpoint" y te deja como dueño
+npm run dev
+```
+
+- `.env.local` (no se sube) define `DATABASE_URL` local, `AUTH_URL=http://localhost:3000`, `DEV_LOGIN=1` y `ADMIN_EMAILS`.
+- `/signin/dev`: entrada sin contraseña **solo** con `npm run dev` + `DEV_LOGIN=1`. En un build de producción devuelve 404.
+- `/admin`: panel del club. `ADMIN_EMAILS` puede crear clubes y administrarlos todos; dueños y admins de un club administran el suyo (datos, miembros, roles, posts). Solo un dueño nombra dueños o borra el club, y nunca queda un club sin dueño.
+- `npm run db:local:studio` abre Prisma Studio sobre la base local.
+- Si npm bloquea scripts de instalación: `npm install-scripts approve @embedded-postgres/linux-x64` dentro de `scripts/local-db`.
+
 ## 2. Variables que tenés que configurar
 
 - `DATABASE_URL` — Postgres. Podés usar [Neon](https://neon.tech) o [Supabase](https://supabase.com) gratis.

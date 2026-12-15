@@ -62,3 +62,6 @@ test-results/
 Thumbs.db
 .idea/
 .vscode/
+
+# Postgres local (scripts/local-db)
+scripts/local-db/data/

@@ -1,6 +1,6 @@
 "use client";
 import * as Lucide from "lucide-react";
-import { TOOLS, type ToolId } from "@/lib/tools";
+import { TOOLS, type Tool, type ToolId } from "@/lib/tools";
 import { useEffect, useState } from "react";
 
 const DEFAULT_MRU: ToolId[] = ["t_note", "t_task", "t_idea", "t_post"];
@@ -27,9 +27,9 @@ export function useMRU() {
   return { mru, bump };
 }
 
-export function BottomBar({ tab, setTab, onTool, onPlus }: { tab: string; setTab: (t: string) => void; onTool: (id: ToolId) => void; onPlus: () => void }) {
+export function BottomBar({ tab, setTab, onTool, onPlus, tools = [...TOOLS] }: { tab: string; setTab: (t: string) => void; onTool: (id: ToolId) => void; onPlus: () => void; tools?: Tool[] }) {
   const { mru, bump } = useMRU();
-  const shortcuts = mru.slice(0, 4).map((id) => TOOLS.find((t) => t.id === id)!).filter(Boolean);
+  const shortcuts = mru.map((id) => tools.find((t) => t.id === id)).filter((t): t is Tool => !!t).slice(0, 4);
   function handle(id: ToolId) { bump(id); onTool(id); }
   return (
     <div className="fixed bottom-3 left-0 right-0 px-3 z-40 pointer-events-none">
