@@ -4,6 +4,9 @@ import { useState } from "react";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
+  const [adminEmail, setAdminEmail] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+  const [adminLoading, setAdminLoading] = useState(false);
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [code, setCode] = useState("");
   const [verificationId, setVerificationId] = useState("");
@@ -60,10 +63,33 @@ export default function SignIn() {
     <main className="min-h-screen flex items-center justify-center p-6">
       <div className="bp-card p-7 w-full max-w-sm">
         <div className="font-display font-extrabold text-2xl mb-1">Entrar</div>
-        <div className="text-sm text-bp-inkMid mb-5">Usá Google, email o tu número de WhatsApp.</div>
-        <button onClick={() => signIn("google", { callbackUrl: "/app" })} className="bp-btn-primary w-full h-12 mb-5">
-          Continuar con Google
-        </button>
+        <div className="text-sm text-bp-inkMid mb-5">Usá tu email o tu número de WhatsApp.</div>
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setAdminLoading(true);
+            setMessage("");
+            const r = await signIn("admin", { email: adminEmail, password: adminPassword, redirect: false });
+            if (r?.ok && !r.error) { window.location.href = "/app"; return; }
+            setMessage("Email o contraseña incorrectos.");
+            setAdminLoading(false);
+          }}
+          className="space-y-3 mb-5"
+        >
+          <div className="text-xs font-display font-bold uppercase tracking-wide text-bp-inkSoft">Administrador</div>
+          <input type="email" required autoComplete="username" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)}
+            placeholder="tu@email.com" className="bp-input" />
+          <input type="password" required autoComplete="current-password" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)}
+            placeholder="Contraseña" className="bp-input" />
+          <button disabled={adminLoading} className="bp-btn-primary w-full h-12">
+            {adminLoading ? "Entrando..." : "Entrar"}
+          </button>
+        </form>
+        <div className="flex items-center gap-3 mb-5">
+          <div className="flex-1 h-px bg-bp-ink/20" />
+          <span className="text-xs text-bp-inkSoft">o</span>
+          <div className="flex-1 h-px bg-bp-ink/20" />
+        </div>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
